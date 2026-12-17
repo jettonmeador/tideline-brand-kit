@@ -147,9 +147,15 @@
   --container: 1080px;         /* standard page */
   --container-wide: 1280px;
 
+  /* ---------- Scroll stories --------------------------------------------
+     A sticky illustrated scene with text cards scrolling past it.        */
+  --story-card-width: 30rem;         /* max width of a text card beside the scene */
+  --story-scene-height-phone: 46svh; /* sticky scene height on phones, leaving room for cards below */
+
   /* ---------- Motion ----------------------------------------------------- */
   --duration-fast: 120ms;
   --duration-base: 200ms;
+  --duration-loop: 3s;         /* one cycle of a gentle looping illustration animation. Only run loops inside prefers-reduced-motion: no-preference */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 

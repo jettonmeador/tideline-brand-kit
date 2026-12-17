@@ -49,7 +49,7 @@
       <li><a href="#logo">Logo</a></li>
       <li><a href="#color">Color</a></li>
       <li><a href="#type">Typography</a></li>
-      <li><a href="#space">Spacing, radius &amp; shadow</a></li>
+      <li><a href="#space">Spacing, sizing, radius &amp; shadow</a></li>
       <li><a href="#buttons">Buttons</a></li>
       <li><a href="#cards">Cards</a></li>
       <li><a href="#quiz">Quiz answer choices</a></li>
@@ -214,7 +214,7 @@ color: var(--color-link);          background: var(--color-action);</template>
 
     <!-- ================= SPACE / RADIUS / SHADOW ================= -->
     <section class="gx-section" id="space" aria-labelledby="space-h">
-      <h2 class="tl-h2" id="space-h">Spacing, radius &amp; shadow</h2>
+      <h2 class="tl-h2" id="space-h">Spacing, sizing, radius &amp; shadow</h2>
       <p class="tl-body">Spacing uses a 4px base. Corners are nearly square, which suits the editorial feel. Surfaces are separated by borders and space, not shadows: the only shadow in the system is for things that float above the page, like menus and dialogs.</p>
 
       <div class="gx-spacing" id="spacing-scale"></div>
@@ -233,8 +233,23 @@ color: var(--color-link);          background: var(--color-action);</template>
         <div class="gx-shadow" style="box-shadow:var(--shadow-focus)"><code>--shadow-focus</code><span class="tl-small">Focus ring where an outline can't be used.</span></div>
       </div>
 
+      <h3 class="tl-h4 gx-sub">Sizing and motion</h3>
+      <p class="tl-body">Fixed sizes for touch and layout, plus the timing for looping illustrations. The scroll story tokens come from <em>The journey of a water droplet</em>, our first scroll story: a sticky scene with text cards scrolling past it.</p>
+      <div class="gx-table-wrap" tabindex="0" role="region" aria-label="Sizing and motion tokens table">
+        <table class="gx-table" id="sizing-motion">
+          <caption class="tl-visually-hidden">Sizing and motion tokens, their values and what to use them for</caption>
+          <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use for</th></tr></thead>
+          <tbody>
+            <tr><td><code>--tap-target</code></td><td>44px</td><td>Minimum height and width of anything you tap or click</td></tr>
+            <tr><td><code>--story-card-width</code></td><td>30rem</td><td>Max width of a text card in a scroll story</td></tr>
+            <tr><td><code>--story-scene-height-phone</code></td><td>46svh</td><td>Height of the sticky scene on phones. Cards scroll over the rest of the screen</td></tr>
+            <tr><td><code>--duration-loop</code></td><td>3s</td><td>One cycle of a gentle looping animation, like rising vapor. Use fractions or multiples of it for related loops. Loops never run under reduced motion: put them inside <code>prefers-reduced-motion: no-preference</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="gx-example" data-source="#src-space">
-        <div class="gx-example__bar"><span>Spacing, radius &amp; shadow tokens</span></div>
+        <div class="gx-example__bar"><span>Spacing, sizing, radius &amp; shadow tokens</span></div>
       </div>
       <template id="src-space">/* Spacing (4px base) */
 --space-1: 4px;  --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
@@ -247,7 +262,20 @@ color: var(--color-link);          background: var(--color-action);</template>
 /* Shadow: overlays only */
 --shadow-none: none;
 --shadow-overlay: 0 1px 2px rgb(28 25 23 / 0.06), 0 12px 32px rgb(28 25 23 / 0.10);
---shadow-focus: 0 0 0 3px var(--tl-paper), 0 0 0 5px var(--tl-ink);</template>
+--shadow-focus: 0 0 0 3px var(--tl-paper), 0 0 0 5px var(--tl-ink);
+
+/* Sizing */
+--tap-target: 44px;
+
+/* Scroll stories */
+--story-card-width: 30rem;
+--story-scene-height-phone: 46svh;
+
+/* Motion: loops run only when motion is welcome */
+--duration-loop: 3s;
+@media (prefers-reduced-motion: no-preference) {
+  .scene-wave { animation: drift calc(var(--duration-loop) * 3) ease-in-out infinite alternate; }
+}</template>
     </section>
 
     <!-- ================= BUTTONS ================= -->
