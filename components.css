@@ -127,6 +127,8 @@
   background: var(--color-bg-alt); color: var(--color-text);
 }
 .tl-tag--highlight { background: var(--tl-gold); color: var(--tl-ink); }
+.tl-tag--cold { background: var(--color-cold-bg); color: var(--color-cold); }
+.tl-tag--hot { background: var(--color-hot-bg); color: var(--color-hot); }
 
 /* ---------- Quiz answer choices ------------------------------------------ */
 .tl-quiz { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -268,6 +270,26 @@
   }
   .tl-nav__links a { white-space: nowrap; }
 }
+
+/* ---------- Thermometer (read-only gauge) -------------------------------
+   A static thermometer for temperature content: cold, middle and hot zones
+   beside the tube, a fill to the reading, and the reading in words in the
+   caption. Color is never the only signal: the zone labels and the caption
+   carry the meaning. Markup: index.html#thermometer. */
+.tl-thermo { margin: 0; display: inline-flex; align-items: center; gap: var(--space-4); }
+.tl-thermo__svg { display: block; height: var(--thermo-gauge-height); width: auto; overflow: visible; }
+.tl-thermo__glass { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2; }
+.tl-thermo__fill--cold { fill: var(--color-cold); }
+.tl-thermo__fill--hot { fill: var(--color-hot); }
+.tl-thermo__fill--middle { fill: var(--color-text-muted); }
+.tl-thermo__zone--cold { fill: var(--color-cold); }
+.tl-thermo__zone--hot { fill: var(--color-hot); }
+.tl-thermo__zone--middle { fill: var(--color-middle-zone-bg); stroke: var(--color-border-strong); stroke-width: 1; }
+.tl-thermo__label { font-family: var(--font-body); font-size: var(--text-lg); /* about 16px once the SVG scales to --thermo-gauge-height */ font-weight: var(--weight-semibold); fill: var(--color-text); }
+.tl-thermo__label--cold { fill: var(--color-cold); }
+.tl-thermo__label--hot { fill: var(--color-hot); }
+.tl-thermo__caption { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--color-text-muted); max-width: 14em; }
+.tl-thermo__reading { display: block; font-family: var(--font-heading); font-weight: var(--weight-medium); font-size: var(--text-xl); color: var(--color-text); }
 
 /* ---------- Charts -------------------------------------------------------
    A line chart drawn as inline SVG. Colors come from the --color-chart-*

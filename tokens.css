@@ -35,6 +35,19 @@
   --tl-error: #B42318;         /* errors and incorrect answers (text, borders, icons) */
   --tl-error-tint: #FBEAE8;    /* error callout background */
 
+  /* ---------- Temperature pair ---------------------------------------------
+     For food safety, science and any content about hot and cold. First used in
+     "Hot & Cold: Food Safety Coach". Cold and hot are always named in words or
+     a number as well, never shown by color alone. Solid fills only: no
+     gradients between them. Contrast (checked by npm run check): Cool Blue
+     6.15:1 on paper, 6.57:1 on white, 5.69:1 on sand, 5.71:1 on its tint,
+     white on it 6.57:1. Warm Ember 5.11:1 on paper, 5.46:1 on white, 4.73:1
+     on sand, 4.78:1 on its tint, white on it 5.46:1. */
+  --tl-cold: #1D5FA0;          /* Cool Blue: cold, frozen, chilled */
+  --tl-cold-tint: #E8F0F8;     /* cold surface behind ink or blue text */
+  --tl-hot: #B8430F;           /* Warm Ember: hot, cooking, heat */
+  --tl-hot-tint: #FCEDE5;      /* hot surface behind ink or ember text */
+
   /* ---------- Semantic color roles -------------------------------------- */
   --color-bg: var(--tl-paper);
   --color-bg-alt: var(--tl-sand);
@@ -50,6 +63,11 @@
   --color-accent-rule: var(--tl-gold);
   --color-border: var(--tl-hairline);
   --color-border-strong: var(--tl-rule);
+  --color-cold: var(--tl-cold);
+  --color-cold-bg: var(--tl-cold-tint);
+  --color-hot: var(--tl-hot);
+  --color-hot-bg: var(--tl-hot-tint);
+  --color-middle-zone-bg: var(--tl-sand);  /* the band between cold and hot on a gauge */
   --color-focus: var(--tl-ink);
   --color-action: var(--tl-teal);
   --color-action-text: var(--tl-white);
@@ -109,6 +127,8 @@
   --space-16: 4rem;     /* 64px */
   --space-20: 5rem;     /* 80px */
   --space-24: 6rem;     /* 96px */
+
+  --thermo-gauge-height: 14rem;  /* .tl-thermo, the read-only thermometer */
 
   /* ---------- Radius ----------------------------------------------------- */
   --radius-none: 0;

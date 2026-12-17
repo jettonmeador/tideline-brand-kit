@@ -57,6 +57,7 @@
       <li><a href="#forms">Form fields</a></li>
       <li><a href="#nav">Navigation bar</a></li>
       <li><a href="#charts">Charts</a></li>
+      <li><a href="#thermometer">Temperature &amp; thermometer</a></li>
       <li><a href="#voice">Voice &amp; tone</a></li>
       <li><a href="#illustration">Illustration style</a></li>
       <li><a href="#a11y">Accessibility rules</a></li>
@@ -154,6 +155,9 @@
       <h3 class="tl-h4 gx-sub">Tints &amp; states</h3>
       <ul class="gx-swatches" data-swatches="--tl-teal-tint:Teal Tint:Note and success callouts|--tl-gold-tint:Gold Tint:Tip callouts, highlights|--tl-error:Error:Errors, incorrect answers|--tl-error-tint:Error Tint:Error callout background"></ul>
 
+      <h3 class="tl-h4 gx-sub">Temperature</h3>
+      <ul class="gx-swatches" data-swatches="--tl-cold:Cool Blue:Cold, chilled, frozen. Always with words or a number|--tl-cold-tint:Cold Tint:Cold tags and surfaces under ink or blue text|--tl-hot:Warm Ember:Hot, cooking, heat. Always with words or a number|--tl-hot-tint:Hot Tint:Hot tags and surfaces under ink or ember text"></ul>
+
       <h3 class="tl-h4 gx-sub">Approved text pairings</h3>
       <div class="gx-table-wrap" tabindex="0" role="region" aria-label="Color pairings table">
         <table class="gx-table" id="pairings">
@@ -173,6 +177,8 @@
 --tl-hairline: #E7E5E4;  --tl-rule: #78716C;     --tl-stone: #57534E;   --tl-ink: #1C1917;
 /* Tints & states */
 --tl-teal-tint: #E6F2F1; --tl-gold-tint: #FEF6DC; --tl-error: #B42318;  --tl-error-tint: #FBEAE8;
+/* Temperature (only for hot and cold meaning) */
+--tl-cold: #1D5FA0;      --tl-cold-tint: #E8F0F8; --tl-hot: #B8430F;    --tl-hot-tint: #FCEDE5;
 
 /* In components, prefer semantic roles: */
 color: var(--color-text);          background: var(--color-bg);
@@ -546,6 +552,51 @@ color: var(--color-link);          background: var(--color-action);</template>
           });
         });
       </script>
+    </section>
+
+    <!-- ================= THERMOMETER ================= -->
+    <section class="gx-section" id="thermometer" aria-labelledby="thermo-h">
+      <h2 class="tl-h2" id="thermo-h">Temperature &amp; thermometer</h2>
+      <p class="tl-body">For food safety, science and any lesson about hot and cold. Cool Blue and Warm Ember mean cold and hot, and nothing else. Always say the temperature or the zone in words as well. The thermometer is a read-only gauge: the zones sit beside the tube, the fill stops at the reading, and the caption says the reading. Set the fill's top (<code>y</code>) from the reading; this scale runs 30°F at the bottom (<code>y=260</code>) to 180°F at the top (<code>y=20</code>), so <code>y = 260 &minus; (°F &minus; 30) &times; 1.6</code>. For an interactive version, give it <code>role="slider"</code>, arrow-key control and <code>aria-valuetext</code>.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Hot and cold readings</span></div>
+        <div class="gx-example__preview gx-grid-2">
+<figure class="tl-thermo">
+  <svg class="tl-thermo__svg" viewBox="0 0 140 310" aria-hidden="true">
+    <rect class="tl-thermo__zone--hot" x="74" y="20" width="8" height="72"/>
+    <rect class="tl-thermo__zone--middle" x="74" y="92" width="8" height="150"/>
+    <rect class="tl-thermo__zone--cold" x="74" y="242" width="8" height="18"/>
+    <text class="tl-thermo__label tl-thermo__label--hot" x="88" y="96">135°</text>
+    <text class="tl-thermo__label tl-thermo__label--cold" x="88" y="246">41°</text>
+    <rect class="tl-thermo__glass" x="38" y="8" width="28" height="262" rx="14"/>
+    <circle class="tl-thermo__glass" cx="52" cy="282" r="24"/>
+    <rect class="tl-thermo__fill--hot" x="46" y="68" width="12" height="214"/>
+    <circle class="tl-thermo__fill--hot" cx="52" cy="282" r="17"/>
+  </svg>
+  <figcaption class="tl-thermo__caption"><span class="tl-thermo__reading">150°F</span>Hot zone: 135°F and above</figcaption>
+</figure>
+<figure class="tl-thermo">
+  <svg class="tl-thermo__svg" viewBox="0 0 140 310" aria-hidden="true">
+    <rect class="tl-thermo__zone--hot" x="74" y="20" width="8" height="72"/>
+    <rect class="tl-thermo__zone--middle" x="74" y="92" width="8" height="150"/>
+    <rect class="tl-thermo__zone--cold" x="74" y="242" width="8" height="18"/>
+    <text class="tl-thermo__label tl-thermo__label--hot" x="88" y="96">135°</text>
+    <text class="tl-thermo__label tl-thermo__label--cold" x="88" y="246">41°</text>
+    <rect class="tl-thermo__glass" x="38" y="8" width="28" height="262" rx="14"/>
+    <circle class="tl-thermo__glass" cx="52" cy="282" r="24"/>
+    <rect class="tl-thermo__fill--cold" x="46" y="247" width="12" height="35"/>
+    <circle class="tl-thermo__fill--cold" cx="52" cy="282" r="17"/>
+  </svg>
+  <figcaption class="tl-thermo__caption"><span class="tl-thermo__reading">38°F</span>Cold zone: 41°F and below</figcaption>
+</figure>
+        </div>
+      </div>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Temperature tags</span></div>
+        <div class="gx-example__preview gx-stack">
+<p><span class="tl-tag tl-tag--cold">Cold holding</span> <span class="tl-tag tl-tag--hot">Hot holding</span></p>
+        </div>
+      </div>
     </section>
 
     <!-- ================= VOICE ================= -->

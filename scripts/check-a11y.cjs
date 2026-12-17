@@ -54,6 +54,21 @@ const PAIRS = [
   ["--tl-stone", "--tl-paper", 4.5, "chart axis text and comparison labels"],
   ["--tl-stone", "--tl-white", 4.5, "chart labels on cards"],
   ["--tl-gold", "--tl-ink", 3, "chart marker against its ink outline (graphic)"],
+  // Temperature pair
+  ["--tl-cold", "--tl-paper", 4.5, "cold text on page"],
+  ["--tl-cold", "--tl-white", 4.5, "cold text on cards"],
+  ["--tl-cold", "--tl-sand", 4.5, "cold text on sand"],
+  ["--tl-cold", "--tl-cold-tint", 4.5, "cold text on cold tint"],
+  ["--tl-ink", "--tl-cold-tint", 4.5, "text on cold tint"],
+  ["--tl-white", "--tl-cold", 4.5, "white on cold (labels, tags)"],
+  ["--tl-hot", "--tl-paper", 4.5, "hot text on page"],
+  ["--tl-hot", "--tl-white", 4.5, "hot text on cards"],
+  ["--tl-hot", "--tl-sand", 4.5, "hot text on sand"],
+  ["--tl-hot", "--tl-hot-tint", 4.5, "hot text on hot tint"],
+  ["--tl-ink", "--tl-hot-tint", 4.5, "text on hot tint"],
+  ["--tl-white", "--tl-hot", 4.5, "white on hot (labels, tags)"],
+  ["--tl-cold", "--tl-white", 3, "thermometer cold fill and zone (graphic)"],
+  ["--tl-hot", "--tl-white", 3, "thermometer hot fill and zone (graphic)"],
 ];
 
 function lum(hex) {
