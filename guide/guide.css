@@ -192,3 +192,4 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); }
   #pairings td:nth-child(4) { display: none; }
   #pairings td:nth-child(5)::before { content: attr(data-ratio) " "; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 }
+.gx-ill__fig img { width: 100%; height: auto; display: block; border: var(--border-hairline); border-radius: var(--radius-lg); background: var(--color-bg-alt); }
