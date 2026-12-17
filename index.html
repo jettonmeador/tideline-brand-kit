@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideline Learning Studio · Brand Kit &amp; Style Guide</title>
+<meta name="description" content="The living style guide for Tideline Learning Studio: logo, color, type, components, voice and illustration.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="guide/guide.css">
+</head>
+<body class="tl-base">
+<a class="tl-skip" href="#main">Skip to content</a>
+
+<!-- SVG icon sprite (outline icons, 24px grid, currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="tl-nav">
+  <div class="tl-nav__inner">
+    <a class="tl-nav__brand" href="#top"><img src="assets/logo/tideline-wordmark.svg" alt="Tideline Learning Studio" width="246" height="36"></a>
+    <nav aria-label="Site">
+      <ul class="tl-nav__links">
+        <li><a href="#top" aria-current="page">Style guide</a></li>
+        <li><a href="#voice">Voice</a></li>
+        <li><a href="#illustration">Illustration</a></li>
+        <li><a href="directions/index.html">Archive</a></li>
+      </ul>
+    </nav>
+    <a class="tl-btn tl-btn--primary tl-btn--sm tl-nav__cta" href="tokens.css" download>Get tokens.css</a>
+  </div>
+</header>
+
+<div class="gx-layout" id="top">
+  <nav class="gx-toc" aria-label="Style guide sections">
+    <p class="gx-toc__label">Contents</p>
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#type">Typography</a></li>
+      <li><a href="#space">Spacing, radius &amp; shadow</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#cards">Cards</a></li>
+      <li><a href="#quiz">Quiz answer choices</a></li>
+      <li><a href="#callouts">Callouts</a></li>
+      <li><a href="#forms">Form fields</a></li>
+      <li><a href="#nav">Navigation bar</a></li>
+      <li><a href="#voice">Voice &amp; tone</a></li>
+      <li><a href="#illustration">Illustration style</a></li>
+      <li><a href="#a11y">Accessibility rules</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="gx-main">
+
+    <!-- ================= INTRO ================= -->
+    <section class="gx-hero">
+      <p class="tl-overline">Brand kit · Version 1.0 · Calm &amp; Editorial</p>
+      <h1 class="tl-display">Learning that moves at the pace of <em>understanding</em>.</h1>
+      <p class="tl-lede">This is the living style guide for Tideline Learning Studio. Everything here is built from one file, <code>tokens.css</code>, so what you see is exactly what ships. Use it to make course pages, quizzes, slide templates and learner tools that look and sound like us.</p>
+    </section>
+
+    <!-- ================= GETTING STARTED ================= -->
+    <section class="gx-section" id="start" aria-labelledby="start-h">
+      <h2 class="tl-h2" id="start-h">Getting started</h2>
+      <p class="tl-body">Link the two stylesheets, then build with the <code>.tl-</code> components and <code>var(--…)</code> tokens. Never hard-code a hex value, a pixel size or a shadow: if you need a new one, add it to <code>tokens.css</code> first.</p>
+      <div class="gx-example" data-source="#src-start">
+        <div class="gx-example__bar"><span>HTML head</span></div>
+      </div>
+      <script type="text/plain" id="src-start"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+
+<body class="tl-base">
+  …
+</body></script>
+    </section>
+
+    <!-- ================= LOGO ================= -->
+    <section class="gx-section" id="logo" aria-labelledby="logo-h">
+      <h2 class="tl-h2" id="logo-h">Logo</h2>
+      <p class="tl-body">The mark is a tide pool seen from above: two lines of water, one white and one gold, inside a teal circle. The wordmark sets <em>Tideline</em> in Fraunces Medium and <em>Learning Studio</em> in Fraunces Medium Italic. All text is outlined in the SVG files, so the logo looks the same everywhere, with or without the fonts installed.</p>
+
+      <div class="gx-logos">
+        <figure class="gx-logo gx-logo--wide">
+          <div class="gx-logo__stage"><img src="assets/logo/tideline-wordmark.svg" alt="Tideline Learning Studio wordmark" width="420" height="64"></div>
+          <figcaption><b>Primary wordmark</b> · on Paper or White · <a href="assets/logo/tideline-wordmark.svg" download>Download SVG</a></figcaption>
+        </figure>
+        <figure class="gx-logo gx-logo--wide">
+          <div class="gx-logo__stage gx-logo__stage--ink"><img src="assets/logo/tideline-wordmark-reversed.svg" alt="Tideline Learning Studio wordmark, reversed" width="420" height="64"></div>
+          <figcaption><b>Reversed wordmark</b> · on Ink only · <a href="assets/logo/tideline-wordmark-reversed.svg" download>Download SVG</a></figcaption>
+        </figure>
+        <figure class="gx-logo">
+          <div class="gx-logo__stage"><img src="assets/logo/tideline-stacked.svg" alt="Tideline Learning Studio stacked logo" width="190" height="148"></div>
+          <figcaption><b>Stacked</b> · square spaces, title slides · <a href="assets/logo/tideline-stacked.svg" download>SVG</a></figcaption>
+        </figure>
+        <figure class="gx-logo">
+          <div class="gx-logo__stage"><img src="assets/logo/tideline-mark.svg" alt="Tideline mark" width="96" height="96"></div>
+          <figcaption><b>Mark</b> · avatars, app icons · <a href="assets/logo/tideline-mark.svg" download>SVG</a></figcaption>
+        </figure>
+        <figure class="gx-logo">
+          <div class="gx-logo__stage gx-favs">
+            <img src="favicon.svg" alt="Favicon at 16 pixels" width="16" height="16">
+            <img src="favicon.svg" alt="Favicon at 32 pixels" width="32" height="32">
+            <img src="apple-touch-icon.png" alt="Apple touch icon" width="60" height="60">
+          </div>
+          <figcaption><b>Favicon</b> · heavier strokes for small sizes · <a href="favicon.svg" download>SVG</a> · <a href="favicon.ico" download>ICO</a></figcaption>
+        </figure>
+      </div>
+
+      <div class="gx-rules">
+        <div><h3 class="tl-h5">Clear space</h3><p class="tl-small">Keep empty space around the logo equal to half the height of the mark on every side.</p></div>
+        <div><h3 class="tl-h5">Minimum size</h3><p class="tl-small">Wordmark: 120px wide on screen, 30mm in print. Mark alone: 24px. Below 24px use the favicon.</p></div>
+        <div><h3 class="tl-h5">Don't</h3><p class="tl-small">Recolor, stretch, rotate, add shadows or outlines, place the primary wordmark on teal or gold, or retype the name in another font.</p></div>
+      </div>
+
+      <div class="gx-example" data-source="#src-logo">
+        <div class="gx-example__bar"><span>Logo in a page header</span></div>
+      </div>
+      <template id="src-logo"><a class="tl-nav__brand" href="/">
+  <img src="assets/logo/tideline-wordmark.svg" alt="Tideline Learning Studio" width="246" height="36">
+</a></template>
+    </section>
+
+    <!-- ================= COLOR ================= -->
+    <section class="gx-section" id="color" aria-labelledby="color-h">
+      <h2 class="tl-h2" id="color-h">Color</h2>
+      <p class="tl-body">Teal leads. Gold is an accent: a short rule, a highlight surface, a small signal. Warm stone neutrals do most of the work. Ratings below are calculated live from <code>tokens.css</code> using the WCAG 2.2 formula.</p>
+
+      <div class="gx-legend" aria-label="Rating key">
+        <span><b class="gx-badge gx-badge--aaa">AAA</b> 7:1 or more</span>
+        <span><b class="gx-badge gx-badge--aa">AA</b> 4.5:1, any text</span>
+        <span><b class="gx-badge gx-badge--large">AA Large</b> 3:1, text 24px+ or UI parts</span>
+        <span><b class="gx-badge gx-badge--fail">Fail</b> decoration only</span>
+      </div>
+
+      <h3 class="tl-h4 gx-sub">Brand</h3>
+      <ul class="gx-swatches" data-swatches="--tl-teal:Deep Teal:Primary actions, links, emphasis|--tl-gold:Warm Gold:Accent rules and surfaces under ink text. Never text on light."></ul>
+      <h3 class="tl-h4 gx-sub">Neutrals</h3>
+      <ul class="gx-swatches" data-swatches="--tl-ink:Ink:Text, headings, dark surfaces|--tl-stone:Stone:Secondary text, captions|--tl-rule:Rule:Control borders, radios, checkboxes|--tl-hairline:Hairline:Decorative dividers only|--tl-sand:Sand:Alternate sections, code|--tl-paper:Paper:Page background|--tl-white:White:Cards, inputs"></ul>
+      <h3 class="tl-h4 gx-sub">Tints &amp; states</h3>
+      <ul class="gx-swatches" data-swatches="--tl-teal-tint:Teal Tint:Note and success callouts|--tl-gold-tint:Gold Tint:Tip callouts, highlights|--tl-error:Error:Errors, incorrect answers|--tl-error-tint:Error Tint:Error callout background"></ul>
+
+      <h3 class="tl-h4 gx-sub">Approved text pairings</h3>
+      <div class="gx-table-wrap" tabindex="0" role="region" aria-label="Color pairings table">
+        <table class="gx-table" id="pairings">
+          <caption class="tl-visually-hidden">Contrast ratio of each approved color pairing</caption>
+          <thead><tr><th scope="col">Sample</th><th scope="col">Text / Background</th><th scope="col">Use for</th><th scope="col">Ratio</th><th scope="col">Rating</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="gx-example" data-source="#src-color">
+        <div class="gx-example__bar"><span>Color tokens</span></div>
+      </div>
+      <template id="src-color">/* Brand */
+--tl-teal: #0F766E;      --tl-gold: #FBBF24;
+/* Neutrals */
+--tl-paper: #FAF7F2;     --tl-white: #FFFFFF;    --tl-sand: #F3EEE6;
+--tl-hairline: #E7E5E4;  --tl-rule: #78716C;     --tl-stone: #57534E;   --tl-ink: #1C1917;
+/* Tints & states */
+--tl-teal-tint: #E6F2F1; --tl-gold-tint: #FEF6DC; --tl-error: #B42318;  --tl-error-tint: #FBEAE8;
+
+/* In components, prefer semantic roles: */
+color: var(--color-text);          background: var(--color-bg);
+color: var(--color-text-muted);    border: var(--border-hairline);
+color: var(--color-link);          background: var(--color-action);</template>
+    </section>
+
+    <!-- ================= TYPE ================= -->
+    <section class="gx-section" id="type" aria-labelledby="type-h">
+      <h2 class="tl-h2" id="type-h">Typography</h2>
+      <p class="tl-body"><b>Fraunces</b> sets headings: Medium 500, with italic for one emphasized word or phrase. <b>Inter</b> sets everything else: Regular 400 for reading, Medium 500 for controls, SemiBold 600 for labels. The scale steps up by about 1.2 from a 17px base.</p>
+
+      <div class="gx-fonts">
+        <div class="gx-font"><span class="gx-font__aa" style="font-family:var(--font-heading)">Aa</span><div><b>Fraunces</b><br><span class="tl-small">Headings · 500, 500 italic · <code>--font-heading</code></span></div></div>
+        <div class="gx-font"><span class="gx-font__aa" style="font-family:var(--font-body)">Aa</span><div><b>Inter</b><br><span class="tl-small">Body &amp; UI · 400, 500, 600 · <code>--font-body</code></span></div></div>
+      </div>
+
+      <div class="gx-scale">
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-display</code><span>--text-5xl · 64px</span></div><p class="tl-display">Tide and time</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-h1</code><span>--text-4xl · 52px</span></div><p class="tl-h1">Designing for <em>recall</em></p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-h2</code><span>--text-3xl · 40px</span></div><p class="tl-h2">Plan the first five minutes</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-h3</code><span>--text-2xl · 32px</span></div><p class="tl-h3">Check for understanding</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-h4</code><span>--text-xl · 26px</span></div><p class="tl-h4">Module 3: Giving feedback</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-h5</code><span>--text-lg · 22px</span></div><p class="tl-h5">Before you begin</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-lede</code><span>--text-md · 19px</span></div><p class="tl-lede">An opening paragraph that sets up the lesson in one or two calm sentences.</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-body</code><span>--text-base · 17px</span></div><p class="tl-body">Body copy for reading. Lines stay under about 70 characters so the eye can find the next line without effort.</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-small</code><span>--text-sm · 15px</span></div><p class="tl-small">Captions, helper text and interface labels.</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-caption</code><span>--text-xs · 13px</span></div><p class="tl-caption">Metadata · 12 min read · Updated March 2027</p></div>
+        <div class="gx-scale__row"><div class="gx-scale__meta"><code>.tl-overline</code><span>--text-2xs · 12px</span></div><p class="tl-overline">Unit 2 · Lesson 4</p></div>
+      </div>
+
+      <div class="gx-example" data-source="#src-type">
+        <div class="gx-example__bar"><span>Heading, lede and body</span></div>
+      </div>
+      <template id="src-type"><p class="tl-overline">Unit 2 · Lesson 4</p>
+<h1 class="tl-h1">Designing for <em>recall</em></h1>
+<p class="tl-lede">An opening paragraph that sets up the lesson in one or two calm sentences.</p>
+<p class="tl-body">Body copy for reading.</p></template>
+    </section>
+
+    <!-- ================= SPACE / RADIUS / SHADOW ================= -->
+    <section class="gx-section" id="space" aria-labelledby="space-h">
+      <h2 class="tl-h2" id="space-h">Spacing, radius &amp; shadow</h2>
+      <p class="tl-body">Spacing uses a 4px base. Corners are nearly square, which suits the editorial feel. Surfaces are separated by borders and space, not shadows: the only shadow in the system is for things that float above the page, like menus and dialogs.</p>
+
+      <div class="gx-spacing" id="spacing-scale"></div>
+
+      <div class="gx-radii">
+        <div class="gx-radius"><span style="border-radius:var(--radius-none)"></span><code>--radius-none</code> 0</div>
+        <div class="gx-radius"><span style="border-radius:var(--radius-sm)"></span><code>--radius-sm</code> 2px · buttons, inputs</div>
+        <div class="gx-radius"><span style="border-radius:var(--radius-md)"></span><code>--radius-md</code> 4px · callouts, tags</div>
+        <div class="gx-radius"><span style="border-radius:var(--radius-lg)"></span><code>--radius-lg</code> 8px · images</div>
+        <div class="gx-radius"><span style="border-radius:var(--radius-pill)"></span><code>--radius-pill</code> · status pills</div>
+      </div>
+
+      <div class="gx-shadows">
+        <div class="gx-shadow" style="box-shadow:var(--shadow-none);border:var(--border-hairline)"><code>--shadow-none</code><span class="tl-small">Cards, buttons, inputs. Use a hairline border.</span></div>
+        <div class="gx-shadow" style="box-shadow:var(--shadow-overlay)"><code>--shadow-overlay</code><span class="tl-small">Menus, dialogs and toasts only.</span></div>
+        <div class="gx-shadow" style="box-shadow:var(--shadow-focus)"><code>--shadow-focus</code><span class="tl-small">Focus ring where an outline can't be used.</span></div>
+      </div>
+
+      <div class="gx-example" data-source="#src-space">
+        <div class="gx-example__bar"><span>Spacing, radius &amp; shadow tokens</span></div>
+      </div>
+      <template id="src-space">/* Spacing (4px base) */
+--space-1: 4px;  --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+--space-5: 20px; --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+--space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+/* Radius */
+--radius-none: 0; --radius-sm: 2px; --radius-md: 4px; --radius-lg: 8px; --radius-pill: 999px;
+
+/* Shadow: overlays only */
+--shadow-none: none;
+--shadow-overlay: 0 1px 2px rgb(28 25 23 / 0.06), 0 12px 32px rgb(28 25 23 / 0.10);
+--shadow-focus: 0 0 0 3px var(--tl-paper), 0 0 0 5px var(--tl-ink);</template>
+    </section>
+
+    <!-- ================= BUTTONS ================= -->
+    <section class="gx-section" id="buttons" aria-labelledby="buttons-h">
+      <h2 class="tl-h2" id="buttons-h">Buttons</h2>
+      <p class="tl-body">Use one primary button per view for the main action. Secondary buttons hold alternatives. Text buttons work for low-emphasis actions inside content. Labels start with a verb and say what happens: <q>Start lesson</q>, not <q>Click here</q>.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Primary, secondary, text, small and disabled</span></div>
+        <div class="gx-example__preview">
+<div class="tl-btn-group">
+  <button class="tl-btn tl-btn--primary" type="button">Start lesson</button>
+  <button class="tl-btn tl-btn--secondary" type="button">Preview</button>
+  <a class="tl-btn tl-btn--text" href="#buttons">See all modules</a>
+  <button class="tl-btn tl-btn--primary tl-btn--sm" type="button">Save <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <button class="tl-btn tl-btn--primary" type="button" disabled>Submit answers</button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARDS ================= -->
+    <section class="gx-section" id="cards" aria-labelledby="cards-h">
+      <h2 class="tl-h2" id="cards-h">Cards</h2>
+      <p class="tl-body">Cards group one idea: a lesson, a guide, a resource. The gold top rule marks featured or primary content; use the plain variant in long lists. Cards never get shadows.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Featured card and plain card</span></div>
+        <div class="gx-example__preview gx-grid-2">
+<article class="tl-card">
+  <p class="tl-card__meta">Field guide · 12 min read</p>
+  <h3 class="tl-card__title">Writing quiz questions that teach, not trick</h3>
+  <p class="tl-card__body">Five patterns for multiple-choice items that surface real misconceptions, with examples from a ninth-grade science unit.</p>
+  <p class="tl-card__footer"><a href="#cards">Read the guide</a></p>
+</article>
+<article class="tl-card tl-card--plain">
+  <p class="tl-card__meta"><span class="tl-tag">Module 3</span> · 25 min</p>
+  <h3 class="tl-card__title">Giving feedback that lands</h3>
+  <p class="tl-card__body">Practice turning vague comments into specific next steps your learners can act on today.</p>
+  <p class="tl-card__footer"><a href="#cards">Open module</a></p>
+</article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="gx-section" id="quiz" aria-labelledby="quiz-h">
+      <h2 class="tl-h2" id="quiz-h">Quiz answer choices</h2>
+      <p class="tl-body">Each choice is a real radio button inside a fieldset, so it works with a keyboard and a screen reader. Results always pair color with an icon and a word (<q>Correct</q>, <q>Not quite</q>), so they never depend on color alone. Try the first example.</p>
+
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Interactive: pick an answer</span></div>
+        <div class="gx-example__preview">
+<form class="tl-quiz-form" data-quiz onsubmit="return false">
+  <fieldset class="tl-quiz">
+    <legend class="tl-quiz__question">Which practice helps long-term retention most?</legend>
+    <label class="tl-quiz__option"><input type="radio" name="q1" value="a"><span class="tl-quiz__letter">a</span><span class="tl-quiz__text">Rereading notes the night before</span><span class="tl-quiz__status"></span></label>
+    <label class="tl-quiz__option"><input type="radio" name="q1" value="b" data-correct><span class="tl-quiz__letter">b</span><span class="tl-quiz__text">Spaced retrieval over several weeks</span><span class="tl-quiz__status"></span></label>
+    <label class="tl-quiz__option"><input type="radio" name="q1" value="c"><span class="tl-quiz__letter">c</span><span class="tl-quiz__text">Highlighting key passages</span><span class="tl-quiz__status"></span></label>
+  </fieldset>
+  <p class="tl-quiz__feedback" aria-live="polite" hidden></p>
+</form>
+        </div>
+      </div>
+
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Result states: correct and incorrect</span></div>
+        <div class="gx-example__preview gx-grid-2">
+<fieldset class="tl-quiz">
+  <legend class="tl-quiz__question">What makes feedback most useful?</legend>
+  <label class="tl-quiz__option"><input type="radio" name="q2" value="a"><span class="tl-quiz__letter">a</span><span class="tl-quiz__text">It comes with a grade</span></label>
+  <label class="tl-quiz__option is-correct"><input type="radio" name="q2" value="b" checked><span class="tl-quiz__letter">b</span><span class="tl-quiz__text">It's specific and arrives quickly</span><span class="tl-quiz__status"><svg aria-hidden="true"><use href="#i-check"/></svg>Correct</span></label>
+  <label class="tl-quiz__option"><input type="radio" name="q2" value="c"><span class="tl-quiz__letter">c</span><span class="tl-quiz__text">It's saved for the end of the unit</span></label>
+  <p class="tl-quiz__feedback"><strong>Correct.</strong> Specific, timely feedback gives learners something to act on while the task is still fresh.</p>
+</fieldset>
+<fieldset class="tl-quiz">
+  <legend class="tl-quiz__question">What makes feedback most useful?</legend>
+  <label class="tl-quiz__option is-incorrect"><input type="radio" name="q3" value="a" checked><span class="tl-quiz__letter">a</span><span class="tl-quiz__text">It comes with a grade</span><span class="tl-quiz__status"><svg aria-hidden="true"><use href="#i-x"/></svg>Not quite</span></label>
+  <label class="tl-quiz__option"><input type="radio" name="q3" value="b"><span class="tl-quiz__letter">b</span><span class="tl-quiz__text">It's specific and arrives quickly</span></label>
+  <label class="tl-quiz__option"><input type="radio" name="q3" value="c"><span class="tl-quiz__letter">c</span><span class="tl-quiz__text">It's saved for the end of the unit</span></label>
+  <p class="tl-quiz__feedback tl-quiz__feedback--incorrect"><strong>Not quite.</strong> Grades tell learners where they stand, but not what to do next. Look for the option that points forward.</p>
+</fieldset>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALLOUTS ================= -->
+    <section class="gx-section" id="callouts" aria-labelledby="callouts-h">
+      <h2 class="tl-h2" id="callouts-h">Callouts</h2>
+      <p class="tl-body">Callouts pull one short message out of the flow. Every variant has an icon and a title, so the meaning never relies on color. Use them sparingly: no more than one per screen of reading.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Note, tip, key idea and warning</span></div>
+        <div class="gx-example__preview gx-stack">
+<aside class="tl-callout tl-callout--note">
+  <svg aria-hidden="true"><use href="#i-info"/></svg>
+  <p class="tl-callout__title">Note</p>
+  <p class="tl-callout__body">This activity works best in pairs. If you're learning on your own, talk through your answer out loud.</p>
+</aside>
+<aside class="tl-callout tl-callout--tip">
+  <svg aria-hidden="true"><use href="#i-tip"/></svg>
+  <p class="tl-callout__title">Tip</p>
+  <p class="tl-callout__body">Write your answer before you peek at the model response. Guessing first helps you remember.</p>
+</aside>
+<aside class="tl-callout tl-callout--key">
+  <svg aria-hidden="true"><use href="#i-key"/></svg>
+  <p class="tl-callout__title">Key idea</p>
+  <p class="tl-callout__body">Retrieval beats review. Pulling an idea out of memory strengthens it more than reading it again.</p>
+</aside>
+<aside class="tl-callout tl-callout--warning">
+  <svg aria-hidden="true"><use href="#i-warn"/></svg>
+  <p class="tl-callout__title">Before you submit</p>
+  <p class="tl-callout__body">You can't change your answers after you press Submit. Check each question first.</p>
+</aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMS ================= -->
+    <section class="gx-section" id="forms" aria-labelledby="forms-h">
+      <h2 class="tl-h2" id="forms-h">Form fields</h2>
+      <p class="tl-body">Every field has a visible label above it; placeholder text is never the only label. Hints sit between the label and the field. Error messages say what went wrong and how to fix it, and are linked to the field with <code>aria-describedby</code>.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Text, select, textarea, checkbox and error state</span></div>
+        <div class="gx-example__preview gx-grid-2">
+<div>
+  <div class="tl-field">
+    <label class="tl-label" for="f-name">Course title</label>
+    <input class="tl-input" id="f-name" type="text" value="Giving feedback that lands">
+  </div>
+  <div class="tl-field">
+    <label class="tl-label" for="f-aud">Audience</label>
+    <p class="tl-hint" id="f-aud-hint">Who will take this course most often?</p>
+    <select class="tl-select" id="f-aud" aria-describedby="f-aud-hint">
+      <option>K–12 teachers</option>
+      <option>Instructional designers</option>
+      <option>Corporate trainers</option>
+    </select>
+  </div>
+  <label class="tl-check"><input type="checkbox" checked> Include a practice quiz</label>
+</div>
+<div>
+  <div class="tl-field is-invalid">
+    <label class="tl-label" for="f-mins">Length in minutes</label>
+    <input class="tl-input" id="f-mins" type="text" inputmode="numeric" value="ninety" aria-invalid="true" aria-describedby="f-mins-err">
+    <p class="tl-error-msg" id="f-mins-err"><svg aria-hidden="true"><use href="#i-warn"/></svg>Enter a number, like 45.</p>
+  </div>
+  <div class="tl-field">
+    <label class="tl-label" for="f-goal">Learning goal <span class="tl-optional">(optional)</span></label>
+    <textarea class="tl-textarea" id="f-goal" placeholder="By the end, learners will be able to…"></textarea>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NAV ================= -->
+    <section class="gx-section" id="nav" aria-labelledby="nav-h">
+      <h2 class="tl-h2" id="nav-h">Navigation bar</h2>
+      <p class="tl-body">The bar holds the wordmark, up to five links and one primary action. The current page gets a gold underline and <code>aria-current="page"</code>. On small screens the links move to a scrollable second row so nothing hides behind a menu. The bar at the top of this page uses this same component.</p>
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Navigation bar</span></div>
+        <div class="gx-example__preview gx-flush">
+<header class="tl-nav">
+  <div class="tl-nav__inner">
+    <a class="tl-nav__brand" href="#nav"><img src="assets/logo/tideline-wordmark.svg" alt="Tideline Learning Studio" width="246" height="36"></a>
+    <nav aria-label="Main">
+      <ul class="tl-nav__links">
+        <li><a href="#nav" aria-current="page">Courses</a></li>
+        <li><a href="#nav">Toolkits</a></li>
+        <li><a href="#nav">Field guides</a></li>
+        <li><a href="#nav">About</a></li>
+      </ul>
+    </nav>
+    <a class="tl-btn tl-btn--primary tl-btn--sm tl-nav__cta" href="#nav">Start a project</a>
+  </div>
+</header>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VOICE ================= -->
+    <section class="gx-section" id="voice" aria-labelledby="voice-h">
+      <h2 class="tl-h2" id="voice-h">Voice &amp; tone</h2>
+      <p class="tl-lede">We sound like a thoughtful colleague sitting beside the learner: calm, clear and on their side. We respect what people already know, and we never make them feel slow for not knowing yet.</p>
+
+      <div class="gx-principles">
+        <div><h3 class="tl-h5">Clear before clever</h3><p class="tl-small">Plain words, short sentences, one idea at a time. Aim for a grade 7–8 reading level in learner-facing text.</p></div>
+        <div><h3 class="tl-h5">Warm, not gushing</h3><p class="tl-small">Encourage effort and progress. Skip the exclamation marks and the confetti language.</p></div>
+        <div><h3 class="tl-h5">Honest feedback</h3><p class="tl-small">Say when something is wrong, explain why, and point to the next step.</p></div>
+        <div><h3 class="tl-h5">Learner first</h3><p class="tl-small">Talk to "you". Describe what the learner will be able to do, not what we built.</p></div>
+      </div>
+
+      <h3 class="tl-h4 gx-sub">Do and don't</h3>
+      <div class="gx-dodont">
+        <div class="gx-dd-head" aria-hidden="true"><span></span><span>Do</span><span>Don't</span></div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Wrong answer</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>Not quite. Rereading feels productive, but it doesn't make you recall anything. Try the option that asks your memory to do the work.</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>Wrong! Try again.</p></div>
+        </div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Right answer</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>Correct. Spacing out practice forces your memory to rebuild the idea each time, which makes it last.</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>AMAZING!!! You're a total genius!!</p></div>
+        </div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Instructions</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>Read the case study, then choose the response you'd give. You can change your answer until you press Submit.</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>Users must review the provided case study materials prior to proceeding to the assessment component.</p></div>
+        </div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Form error</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>Enter a number, like 45.</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>Invalid input. Error code 422.</p></div>
+        </div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Progress</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>You've finished 3 of 5 lessons. Next up: writing feedback that points forward (about 10 minutes).</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>Only 2 more lessons to go, you can do it! Don't give up now!</p></div>
+        </div>
+
+        <div class="gx-dd"><p class="gx-dd__ctx">Struggling learner</p>
+          <div class="gx-dd__do"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-check"/></svg>Do</span><p>This one trips up a lot of people. Here's a worked example, then you can try a similar question.</p></div>
+          <div class="gx-dd__dont"><span class="gx-dd__label"><svg aria-hidden="true"><use href="#i-x"/></svg>Don't</span><p>This is easy, just remember the rule.</p></div>
+        </div>
+      </div>
+
+      <h3 class="tl-h4 gx-sub">Word list</h3>
+      <div class="gx-table-wrap" tabindex="0" role="region" aria-label="Word list">
+        <table class="gx-table gx-words">
+          <thead><tr><th scope="col">Say</th><th scope="col">Instead of</th></tr></thead>
+          <tbody>
+            <tr><td>learner, you</td><td>user, student (unless it's a school setting), participant</td></tr>
+            <tr><td>lesson, activity, practice</td><td>content, module item, deliverable</td></tr>
+            <tr><td>check your understanding</td><td>assessment, test (in learner-facing text)</td></tr>
+            <tr><td>Not quite</td><td>Wrong, Incorrect, Fail</td></tr>
+            <tr><td>Start, Continue, Submit</td><td>Click here, Proceed, OK</td></tr>
+            <tr><td>about 10 minutes</td><td>10 mins, approx. 10m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tl-small">Mechanics: sentence case for headings and buttons. Oxford comma. Numerals for numbers 10 and up, and for all times and counts in UI. No emoji in product or course text.</p>
+    </section>
+
+    <!-- ================= ILLUSTRATION ================= -->
+    <section class="gx-section" id="illustration" aria-labelledby="ill-h">
+      <h2 class="tl-h2" id="ill-h">Illustration style</h2>
+      <p class="tl-lede">Our images feel like quiet editorial illustrations from a well-made field guide: calm, warm, a little hand-made, with lots of open paper around them.</p>
+
+      <div class="gx-ill">
+        <figure class="gx-ill__fig">
+          <svg viewBox="0 0 480 300" role="img" aria-labelledby="ill-t">
+            <title id="ill-t">Sample spot illustration: an open notebook resting at the tideline under a low gold sun</title>
+            <rect width="480" height="300" fill="#FAF7F2"/>
+            <circle cx="330" cy="150" r="58" fill="#FBBF24"/>
+            <rect x="0" y="150" width="480" height="150" fill="#FAF7F2"/>
+            <path d="M0 150 C80 138 160 162 240 150 S400 138 480 150 V300 H0Z" fill="#E6F2F1"/>
+            <path d="M0 182 C90 168 170 196 260 182 S410 168 480 182 V300 H0Z" fill="#0F766E"/>
+            <path d="M0 236 C100 224 180 250 280 236 S420 224 480 236 V300 H0Z" fill="#F3EEE6"/>
+            <path d="M40 196 C70 190 90 202 120 196" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+            <path d="M300 210 C330 204 350 216 380 210" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+            <g fill="none" stroke="#1C1917" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M150 250 L150 214 C176 206 198 208 220 218 C242 208 264 206 290 214 L290 250 C264 242 242 244 220 254 C198 244 176 242 150 250Z" fill="#FFFFFF"/>
+              <path d="M220 218 V254"/>
+              <path d="M164 224 C178 220 192 220 206 225 M164 234 C178 230 192 230 206 235 M234 225 C248 220 262 220 276 224 M234 235 C248 230 262 230 276 234"/>
+              <path d="M300 92 l-6 -10 M318 80 l-2 -11 M342 80 l2 -11 M362 90 l7 -9" stroke="#1C1917"/>
+            </g>
+          </svg>
+          <figcaption class="tl-caption">Sample spot illustration built only from brand colors.</figcaption>
+        </figure>
+
+        <dl class="gx-ill__spec">
+          <dt>Mood</dt><dd>Calm, curious, hopeful. Morning light, not midday glare. Nothing frantic.</dd>
+          <dt>Palette</dt><dd>Deep teal #0F766E and warm gold #FBBF24 as the only strong colors, on warm off-white paper #FAF7F2 with soft sand #F3EEE6 and pale teal #E6F2F1. Fine linework in warm near-black #1C1917. No purple, no blue, no neon.</dd>
+          <dt>Shapes &amp; line</dt><dd>Flat, simple shapes with gentle curves, like layered cut paper. A thin, slightly uneven ink line for details. Waves, horizons and tidelines as recurring motifs.</dd>
+          <dt>Texture</dt><dd>Subtle risograph or paper grain is welcome. No gradients, no glossy 3D, no glow, no drop shadows.</dd>
+          <dt>Composition</dt><dd>One clear subject, off-center, with generous empty space (at least 40% of the frame) so text can sit beside it. Low horizon line.</dd>
+          <dt>Subjects</dt><dd>Learning objects and moments: notebooks, sticky notes, pencils, a hand raised, two people talking at a table, a path or bridge, a lighthouse. Metaphors of tides, steps and growth.</dd>
+          <dt>People</dt><dd>Simplified figures with no detailed faces. Varied ages, body types, skin tones and abilities, shown as capable adults and children doing real work.</dd>
+          <dt>Avoid</dt><dd>Robots, glowing brains, lightbulb clichés, floating UI screens, stock-photo poses, cartoon mascots, text inside the image.</dd>
+        </dl>
+      </div>
+
+      <div class="gx-example gx-example--prose" data-source="#src-prompt" data-open>
+        <div class="gx-example__bar"><span>Image generator prompt (paste and replace the subject)</span></div>
+      </div>
+      <template id="src-prompt">[SUBJECT, e.g. "an open notebook resting at the edge of the tide"], flat editorial illustration in the style of a calm, modern field guide. Simple layered cut-paper shapes with gentle curves and a thin, slightly uneven near-black ink line (#1C1917) for small details. Limited palette: deep teal (#0F766E) and warm gold (#FBBF24) as the only strong colors, on warm off-white paper (#FAF7F2) with soft sand (#F3EEE6) and pale teal (#E6F2F1). Subtle risograph paper grain. Morning light, calm and hopeful mood. One clear subject placed off-center with generous empty space around it and a low horizon line; wave and tideline motifs. Any people are simplified with no detailed facial features, diverse in age, skin tone, body type and ability. Matte, flat color, no gradients.
+
+Negative prompt: no text, no letters, no logos, no purple, no blue, no neon, no gradients, no glossy 3D render, no glow, no drop shadows, no robots, no glowing brains, no lightbulbs, no floating screens or UI, no stock-photo look, no cartoon mascot, no clutter.</template>
+    </section>
+
+    <!-- ================= A11Y ================= -->
+    <section class="gx-section" id="a11y" aria-labelledby="a11y-h">
+      <h2 class="tl-h2" id="a11y-h">Accessibility rules</h2>
+      <p class="tl-body">Every Tideline project meets WCAG 2.2 AA. These are the rules that matter most day to day.</p>
+      <ul class="gx-checklist">
+        <li>Text meets 4.5:1 contrast (3:1 for text 24px and up, or 19px bold). Controls and their borders meet 3:1.</li>
+        <li>Gold is never used for text or icons on light backgrounds.</li>
+        <li>Color is never the only signal. Correct, incorrect and error states always include an icon and words.</li>
+        <li>Every interactive element shows a visible focus outline (<code>--focus-outline</code>) and has a touch target of at least 44px.</li>
+        <li>Quiz choices are real radio buttons in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
+        <li>Every form field has a visible <code>&lt;label&gt;</code>. Errors are linked with <code>aria-describedby</code>.</li>
+        <li>Images have useful alt text, or <code>alt=""</code> if purely decorative. Icons next to text get <code>aria-hidden="true"</code>.</li>
+        <li>Pages respect <code>prefers-reduced-motion</code> (the motion tokens drop to 0ms automatically).</li>
+        <li>Layouts work at 320px wide and at 200% zoom without horizontal scrolling.</li>
+      </ul>
+    </section>
+
+    <footer class="gx-footer">
+      <img src="assets/logo/tideline-mark.svg" alt="" width="32" height="32">
+      <p class="tl-caption">Tideline Learning Studio brand kit v1.0 · Built from <a href="tokens.css">tokens.css</a> and <a href="components.css">components.css</a> · <a href="directions/index.html">Direction archive</a></p>
+    </footer>
+  </main>
+</div>
+
+<p class="tl-visually-hidden" aria-live="polite" id="copy-status"></p>
+<script src="guide/guide.js"></script>
+</body>
+</html>
