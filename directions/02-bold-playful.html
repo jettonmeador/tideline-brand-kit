@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 2 · Bold &amp; Playful · Tideline Learning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F766E;   /* brand */
+    --gold: #FBBF24;   /* brand */
+    --cream: #FFFBEB;  /* warm page */
+    --white: #FFFFFF;
+    --ink: #0C1A19;    /* near-black with a green cast */
+    --display: "Bricolage Grotesque", "Arial Black", sans-serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 28px; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+  .wordmark { font: 800 22px/1 var(--display); letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .wordmark .wave { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); position: relative; overflow: hidden; }
+  .wordmark .wave::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: -8px; height: 18px; background: var(--gold); border-radius: 50% 50% 0 0; }
+  .back { font-weight: 600; font-size: 15px; }
+
+  /* Hero */
+  .hero { background: var(--gold); border: 3px solid var(--ink); border-radius: 28px; padding: 56px 48px 52px; position: relative; overflow: hidden; margin-top: 8px; }
+  .hero::after { /* decorative tide circle */
+    content: ""; position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border-radius: 50%;
+    background: var(--teal); border: 3px solid var(--ink);
+  }
+  .tag { display: inline-block; font: 700 13px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink); color: var(--gold); padding: 9px 14px; border-radius: 999px; margin: 0 0 24px; position: relative; z-index: 1; }
+  h1 { font: 800 clamp(44px, 7.4vw, 84px)/0.95 var(--display); letter-spacing: -0.035em; margin: 0 0 24px; max-width: 11ch; position: relative; z-index: 1; }
+  h1 .mark { background: var(--white); border: 3px solid var(--ink); border-radius: 14px; padding: 0 12px; display: inline-block; transform: rotate(-2deg); }
+  .lede { font-size: 20px; line-height: 1.55; max-width: 34em; margin: 0 0 34px; font-weight: 500; position: relative; z-index: 1; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; position: relative; z-index: 1; }
+  .btn { font: 700 17px/1 var(--sans); padding: 18px 28px; border-radius: 999px; border: 3px solid var(--ink); text-decoration: none; display: inline-block; cursor: pointer; transition: transform .12s ease; }
+  .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+  .btn-primary { background: var(--teal); color: var(--white); }
+  .btn-secondary { background: var(--white); color: var(--ink); }
+
+  .row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; margin-top: 28px; }
+  @media (max-width: 860px) { .row { grid-template-columns: 1fr; } .hero { padding: 40px 28px; } }
+  @media (max-width: 600px) { .hero::after { width: 120px; height: 120px; right: -60px; top: -60px; } .hero h1 { margin-top: 12px; } .opt .check { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+  .label { font: 700 13px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; }
+
+  .card { background: var(--teal); color: var(--white); border: 3px solid var(--ink); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+  .card .pill { align-self: flex-start; font: 700 13px/1 var(--sans); background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 7px 12px; }
+  .card h3 { font: 800 32px/1.02 var(--display); letter-spacing: -0.02em; margin: 0; }
+  .card p { margin: 0; color: var(--white); }
+  .card .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 2px dashed rgba(255,255,255,.55); font-weight: 600; font-size: 15px; }
+  .card .foot a { color: var(--white); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+  .quiz { background: var(--white); border: 3px solid var(--ink); border-radius: 24px; padding: 30px; }
+  .progress { display: flex; gap: 6px; margin-bottom: 18px; }
+  .progress span { height: 10px; flex: 1; border-radius: 999px; border: 2px solid var(--ink); }
+  .progress .done { background: var(--teal); }
+  .progress .now { background: var(--gold); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font: 800 28px/1.1 var(--display); letter-spacing: -0.015em; padding: 0; margin-bottom: 18px; }
+  .opts { display: grid; gap: 12px; }
+  .opt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 3px solid var(--ink); border-radius: 16px; cursor: pointer; font-weight: 600; background: var(--cream); position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt .badge { flex: none; width: 38px; height: 38px; border-radius: 12px; border: 3px solid var(--ink); display: grid; place-content: center; font: 800 18px/1 var(--display); background: var(--white); }
+  .opt:hover { transform: translateX(3px); }
+  .opt:has(input:checked) { background: var(--gold); }
+  .opt:has(input:checked) .badge { background: var(--ink); color: var(--gold); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .opt .check { margin-left: auto; font: 800 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .04em; display: none; }
+  .opt:has(input:checked) .check { display: inline; }
+
+  /* Spec band */
+  .spec { margin: 56px 0 72px; background: var(--ink); color: var(--cream); border-radius: 28px; padding: 40px 44px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; }
+  @media (max-width: 860px) { .spec { grid-template-columns: 1fr; padding: 32px 26px; } }
+  .spec h2 { font: 800 34px/1 var(--display); letter-spacing: -0.02em; margin: 0 0 10px; color: var(--gold); }
+  .spec p { margin: 0 0 22px; }
+  .spec .font { margin: 0 0 16px; }
+  .spec .font strong { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .spec .font .d { font: 800 30px/1 var(--display); }
+  .spec .font .s { font: 600 24px/1 var(--sans); }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 20px; }
+  .sw li { border-radius: 16px; padding: 14px; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; border: 2px solid var(--cream); font-size: 14px; }
+  .sw b { font-weight: 700; }
+  .sw code { font: 600 14px/1.3 ui-monospace, Menlo, monospace; }
+  .contrast { font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; padding: 0; margin: 0; }
+  .contrast li { border: 1.5px solid var(--cream); border-radius: 999px; padding: 6px 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><span class="wave" aria-hidden="true"></span>Tideline</a>
+    <a class="back" href="index.html">All directions</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="tag">Direction 2 · Bold &amp; Playful</p>
+    <h1>Make learning <span class="mark">stick</span>.</h1>
+    <p class="lede">Tideline builds lively lessons, games, and quizzes for teachers, instructional designers, and trainers who want their people leaning in, not zoning out.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#">Start a project</a>
+      <a class="btn btn-secondary" href="#">Play a demo</a>
+    </div>
+  </section>
+
+  <div class="row">
+    <div>
+      <p class="label">Card</p>
+      <article class="card">
+        <span class="pill">New toolkit</span>
+        <h3>The 10-minute warm-up deck</h3>
+        <p>Thirty quick-start activities that get any room talking, from a Monday staff meeting to a third-period algebra class.</p>
+        <div class="foot"><span>30 activities</span><a href="#">Grab it</a></div>
+      </article>
+    </div>
+
+    <div>
+      <p class="label">Quiz answer choice</p>
+      <form class="quiz" onsubmit="return false">
+        <div class="progress" role="img" aria-label="Question 3 of 5"><span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span></div>
+        <fieldset>
+          <legend>What makes feedback most useful to a learner?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q2"><span class="badge">A</span>It comes with a grade</label>
+            <label class="opt"><input type="radio" name="q2" checked><span class="badge">B</span>It's specific and arrives quickly<span class="check">Your pick</span></label>
+            <label class="opt"><input type="radio" name="q2"><span class="badge">C</span>It's saved for the end of the unit</label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </div>
+
+  <section class="spec" aria-label="Direction specification">
+    <div>
+      <h2>Specification</h2>
+      <p>Loud, warm, hands-on. Gold carries big surfaces with ink text; teal holds white text. Thick ink outlines replace shadows.</p>
+      <div class="font"><strong>Heading font</strong><span class="d">Bricolage Grotesque</span><br>ExtraBold 800</div>
+      <div class="font"><strong>Body font</strong><span class="s">Inter</span><br>Regular 400 / SemiBold 600 / Bold 700</div>
+    </div>
+    <div>
+      <ul class="sw">
+        <li style="background:#0F766E;color:#FFFFFF"><b>Deep Teal</b><code>#0F766E</code></li>
+        <li style="background:#FBBF24;color:#0C1A19"><b>Warm Gold</b><code>#FBBF24</code></li>
+        <li style="background:#FFFBEB;color:#0C1A19"><b>Cream</b><code>#FFFBEB</code></li>
+        <li style="background:#FFFFFF;color:#0C1A19"><b>White</b><code>#FFFFFF</code></li>
+        <li style="background:#0C1A19;color:#FFFBEB"><b>Ink</b><code>#0C1A19</code></li>
+      </ul>
+      <ul class="contrast" aria-label="Contrast ratios">
+        <li>Ink on Gold 10.7:1</li>
+        <li>Ink on Cream 17.2:1</li>
+        <li>White on Teal 5.5:1</li>
+        <li>Gold on Ink 10.7:1</li>
+        <li>Cream on Ink 17.2:1</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

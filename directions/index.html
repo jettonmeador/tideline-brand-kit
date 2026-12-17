@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Directions · Tideline Learning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Grotesk:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --teal: #0F766E; --gold: #FBBF24; --ink: #1C1917; --gray: #57534E; --line: #E7E5E4; --bg: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Inter", system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 64px 32px 80px; }
+  .eyebrow { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 16px; }
+  h1 { font: 600 40px/1.1 "Inter", sans-serif; letter-spacing: -0.03em; margin: 0 0 16px; }
+  .intro { color: var(--gray); max-width: 44em; margin: 0 0 16px; font-size: 17px; }
+  .base { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--gray); margin: 0 0 48px; padding: 0; list-style: none; }
+  .base li { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+  .base code { font: 13px ui-monospace, Menlo, monospace; color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; height: 100%; }
+  .tile:hover { border-color: var(--ink); }
+  .preview { height: 190px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .num { font: 500 12px/1 ui-monospace, Menlo, monospace; color: var(--gray); }
+  .info h2 { font: 600 20px/1.2 "Inter", sans-serif; margin: 0; letter-spacing: -0.01em; }
+  .info p { margin: 0; color: var(--gray); font-size: 15px; }
+  .specs { font-size: 13px; color: var(--gray); border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; }
+  .specs b { color: var(--ink); font-weight: 600; }
+  .open { font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; }
+
+  /* mini previews */
+  .p1 { background: #FAF7F2; }
+  .p1 .bar { width: 36px; height: 3px; background: #FBBF24; }
+  .p1 .h { font: 500 30px/1.05 "Fraunces", serif; letter-spacing: -0.02em; color: #1C1917; }
+  .p1 .h em { color: #0F766E; }
+  .p1 .b { display: inline-block; background: #0F766E; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 2px; }
+
+  .p2 { background: #FBBF24; position: relative; overflow: hidden; }
+  .p2::after { content: ""; position: absolute; right: -50px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: #0F766E; border: 3px solid #0C1A19; }
+  .p2 .h { font: 800 36px/0.95 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; color: #0C1A19; position: relative; z-index: 1; }
+  .p2 .b { align-self: flex-start; background: #0F766E; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; border: 3px solid #0C1A19; }
+
+  .p3 { background-color: #FAFAFA; background-image: linear-gradient(#E4E4E7 1px, transparent 1px), linear-gradient(90deg, #E4E4E7 1px, transparent 1px); background-size: 20px 20px; }
+  .p3 .tag { align-self: flex-start; font: 500 11px/1 ui-monospace, Menlo, monospace; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 4px; padding: 5px 8px; color: #18181B; display: flex; gap: 6px; align-items: center; }
+  .p3 .tag::before { content: ""; width: 7px; height: 7px; background: #FBBF24; border: 1px solid #18181B; border-radius: 2px; }
+  .p3 .h { font: 600 28px/1.05 "Space Grotesk", sans-serif; letter-spacing: -0.03em; color: #18181B; }
+  .p3 .h span { color: #0F766E; }
+  .p3 .b { align-self: flex-start; background: #0F766E; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 4px; }
+
+  .note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--gray); font-size: 14px; max-width: 60em; }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Tideline Learning Studio · Brand exploration</p>
+  <h1>Three visual directions</h1>
+  <p class="intro">Each sample uses the same brand foundation and the same content building blocks (heading, paragraph, primary and secondary buttons, a card, and a quiz answer choice) so you can compare personality, not just layout. Every text and control color pairing meets WCAG 2.2 AA.</p>
+  <ul class="base" aria-label="Shared brand foundation">
+    <li><span class="dot" style="background:#0F766E"></span>Deep Teal <code>#0F766E</code></li>
+    <li><span class="dot" style="background:#FBBF24"></span>Warm Gold <code>#FBBF24</code></li>
+    <li>Body font <b style="color:#1C1917">Inter</b></li>
+  </ul>
+
+  <ul class="grid">
+    <li>
+      <a class="tile" href="01-calm-editorial.html">
+        <div class="preview p1" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="h">Learning at the pace of <em>understanding</em>.</span>
+          <span><span class="b">Start a project</span></span>
+        </div>
+        <div class="info">
+          <span class="num">01</span>
+          <h2>Calm &amp; Editorial</h2>
+          <p>Literary and unhurried, like a well-made field guide. Warm paper, serif headlines, thin gold rules.</p>
+          <div class="specs"><b>Fraunces</b> + Inter · Paper #FAF7F2 · Ink #1C1917 · Stone #57534E</div>
+          <span class="open">Open direction 1</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="02-bold-playful.html">
+        <div class="preview p2" aria-hidden="true">
+          <span class="h">Make learning stick.</span>
+          <span class="b">Start a project</span>
+        </div>
+        <div class="info">
+          <span class="num">02</span>
+          <h2>Bold &amp; Playful</h2>
+          <p>Loud, warm, hands-on. Big gold surfaces, chunky ink outlines, and game-like quiz tiles.</p>
+          <div class="specs"><b>Bricolage Grotesque</b> + Inter · Cream #FFFBEB · Ink #0C1A19 · White #FFFFFF</div>
+          <span class="open">Open direction 2</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="03-clean-technical.html">
+        <div class="preview p3" aria-hidden="true">
+          <span class="tag">v1.0 · spec</span>
+          <span class="h">Learning tools, <span>built like instruments</span>.</span>
+          <span class="b">Start a project</span>
+        </div>
+        <div class="info">
+          <span class="num">03</span>
+          <h2>Clean &amp; Technical</h2>
+          <p>Precise and system-minded. Grid paper, monospace labels, gold used as a small status signal.</p>
+          <div class="specs"><b>Space Grotesk</b> + Inter · Ink #18181B · Graphite #52525B · Steel #71717A · Line #E4E4E7</div>
+          <span class="open">Open direction 3</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <p class="note"><b>Gold rule across all three:</b> Warm Gold is only 1.7:1 on white, so it is never used for text on light backgrounds. It appears as a surface behind dark ink text (10.5:1 or better), as an accent rule, or as a fill alongside ink. White text sits on Deep Teal at 5.5:1.</p>
+</main>
+</body>
+</html>
