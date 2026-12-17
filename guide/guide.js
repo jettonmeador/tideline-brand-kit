@@ -75,6 +75,10 @@
     ["--tl-stone", "--tl-paper", "Chart axis text and comparison labels"],
     ["--tl-rule", "--tl-paper", "Chart comparison lines and dots (graphic, 3:1)"],
     ["--tl-gold", "--tl-ink", "Chart marker against its ink outline (graphic, 3:1)"],
+    ["--tl-cold", "--tl-paper", "Cold text, labels, and thermometer fill"],
+    ["--tl-cold", "--tl-cold-tint", "Cold tag or callout title"],
+    ["--tl-hot", "--tl-paper", "Hot text, labels, and thermometer fill"],
+    ["--tl-hot", "--tl-hot-tint", "Hot tag or callout title"],
     ["--tl-gold", "--tl-paper", "Never: gold text on light backgrounds"],
     ["--tl-hairline", "--tl-paper", "Decorative dividers only"]
   ];

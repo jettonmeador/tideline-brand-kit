@@ -41,6 +41,9 @@ with `tokens.css` and `components.css`.
   lines directly, no legend. Every chart state gets a one-sentence summary
   and a Show table button. Lines draw over `--duration-chart-draw`, which is
   0 under reduced motion; scripts must read it rather than hard-code a time.
+- **Temperature:** Cool Blue (`--color-cold`) and Warm Ember (`--color-hot`)
+  mean cold and hot and nothing else. Always name the temperature or zone in
+  words too. Use `.tl-thermo` (`index.html#thermometer`) for a thermometer.
 - Logos live in `assets/logo/`. Never recolor, stretch, retype or add effects.
   Use the reversed wordmark only on Ink.
 
