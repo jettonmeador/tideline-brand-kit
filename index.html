@@ -56,6 +56,7 @@
       <li><a href="#callouts">Callouts</a></li>
       <li><a href="#forms">Form fields</a></li>
       <li><a href="#nav">Navigation bar</a></li>
+      <li><a href="#charts">Charts</a></li>
       <li><a href="#voice">Voice &amp; tone</a></li>
       <li><a href="#illustration">Illustration style</a></li>
       <li><a href="#a11y">Accessibility rules</a></li>
@@ -243,6 +244,7 @@ color: var(--color-link);          background: var(--color-action);</template>
             <tr><td><code>--tap-target</code></td><td>44px</td><td>Minimum height and width of anything you tap or click</td></tr>
             <tr><td><code>--story-card-width</code></td><td>30rem</td><td>Max width of a text card in a scroll story</td></tr>
             <tr><td><code>--story-scene-height-phone</code></td><td>46svh</td><td>Height of the sticky scene on phones. Cards scroll over the rest of the screen</td></tr>
+            <tr><td><code>--duration-chart-draw</code></td><td>1300ms</td><td>A chart line drawing itself. 0 under reduced motion. See <a href="#charts">Charts</a></td></tr>
             <tr><td><code>--duration-loop</code></td><td>3s</td><td>One cycle of a gentle looping animation, like rising vapor. Use fractions or multiples of it for related loops. Loops never run under reduced motion: put them inside <code>prefers-reduced-motion: no-preference</code></td></tr>
           </tbody>
         </table>
@@ -452,6 +454,98 @@ color: var(--color-link);          background: var(--color-action);</template>
 </header>
         </div>
       </div>
+    </section>
+
+    <!-- ================= CHARTS ================= -->
+    <section class="gx-section" id="charts" aria-labelledby="charts-h">
+      <h2 class="tl-h2" id="charts-h">Charts</h2>
+      <p class="tl-body">Charts are calm and direct, like a good newspaper graphic. Teal carries the main series. The one series the story is about is ink, with a gold marker outlined in ink. Every other series is muted grey. Label each line at its end instead of using a legend, and never use color alone to tell lines apart: the labels do that work.</p>
+      <p class="tl-body">Every chart state needs a one-sentence summary and a Show table button. When a line draws itself, it takes <code>--duration-chart-draw</code>, which drops to 0 under reduced motion so the finished chart shows at once. These roles come from <em>Two centuries of learning to read</em>, our first data story.</p>
+
+      <div class="gx-table-wrap" tabindex="0" role="region" aria-label="Chart tokens table">
+        <table class="gx-table" id="chart-tokens">
+          <caption class="tl-visually-hidden">Chart tokens, the palette color each uses and what it is for</caption>
+          <thead><tr><th scope="col">Token</th><th scope="col">Uses</th><th scope="col">Use for</th></tr></thead>
+          <tbody>
+            <tr><td><code>--color-chart-primary</code></td><td><code>--tl-teal</code></td><td>The main series, such as a world average. Its label too</td></tr>
+            <tr><td><code>--color-chart-highlight</code></td><td><code>--tl-ink</code></td><td>The one series the story is about. Its label too</td></tr>
+            <tr><td><code>--color-chart-marker</code></td><td><code>--tl-gold</code></td><td>The marker on the highlighted series. Always with an ink outline, never as text</td></tr>
+            <tr><td><code>--color-chart-other</code></td><td><code>--tl-rule</code></td><td>Comparison lines and dots (3:1 on paper and white). Not for text</td></tr>
+            <tr><td><code>--color-chart-label-other</code></td><td><code>--tl-stone</code></td><td>Text labels for comparison lines</td></tr>
+            <tr><td><code>--color-chart-grid</code></td><td><code>--tl-hairline</code></td><td>Gridlines and label leader lines. Decorative only</td></tr>
+            <tr><td><code>--color-chart-axis</code></td><td><code>--tl-stone</code></td><td>Axis text and the baseline</td></tr>
+            <tr><td><code>--chart-stroke</code>, <code>--chart-stroke-other</code>, <code>--chart-stroke-grid</code></td><td>3px, 2px, 1px</td><td>Line widths: main and highlighted lines; comparison lines and the marker outline; gridlines and the baseline</td></tr>
+            <tr><td><code>--duration-chart-draw</code></td><td>1300ms, 0 under reduced motion</td><td>A line drawing itself from start to end. Fade in labels and markers after it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gx-example">
+        <div class="gx-example__bar"><span>Line chart with direct labels</span></div>
+        <div class="gx-example__preview">
+<figure class="tl-chart">
+  <div class="tl-chart__head">
+    <p class="tl-chart__title" id="chart-demo-title">Learners still active, by module (sample data)</p>
+    <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" aria-expanded="false" aria-controls="chart-demo-table" data-chart-table>Show table</button>
+  </div>
+<svg class="tl-chart__svg" viewBox="0 0 360 236" role="img" aria-labelledby="chart-demo-title chart-demo-summary">
+  <line class="tl-chart__grid" x1="40" x2="246" y1="190.0" y2="190.0"/><text x="34" y="194.0" text-anchor="end">50%</text>
+  <line class="tl-chart__grid" x1="40" x2="246" y1="102.0" y2="102.0"/><text x="34" y="106.0" text-anchor="end">75%</text>
+  <line class="tl-chart__grid" x1="40" x2="246" y1="14.0" y2="14.0"/><text x="34" y="18.0" text-anchor="end">100%</text>
+  <line class="tl-chart__baseline" x1="40" x2="246" y1="190" y2="190"/>
+  <text x="40.0" y="210" text-anchor="middle">1</text>
+  <text x="81.2" y="210" text-anchor="middle">2</text>
+  <text x="122.4" y="210" text-anchor="middle">3</text>
+  <text x="163.6" y="210" text-anchor="middle">4</text>
+  <text x="204.8" y="210" text-anchor="middle">5</text>
+  <text x="246.0" y="210" text-anchor="middle">6</text>
+  <text x="143.0" y="230" text-anchor="middle">Module</text>
+  <path class="tl-chart__line tl-chart__line--other" pathLength="1" d="M40.0 14.0 L81.2 56.2 L122.4 91.4 L163.6 119.6 L204.8 140.7 L246.0 154.8"/>
+  <circle class="tl-chart__dot tl-chart__dot--other" cx="246.0" cy="154.8" r="3.5"/>
+  <text class="tl-chart__label tl-chart__label--other" x="258" y="158.8">Cohort A 60%</text>
+  <path class="tl-chart__line tl-chart__line--other" pathLength="1" d="M40.0 14.0 L81.2 49.2 L122.4 73.8 L163.6 95.0 L204.8 112.6 L246.0 126.6"/>
+  <circle class="tl-chart__dot tl-chart__dot--other" cx="246.0" cy="126.6" r="3.5"/>
+  <text class="tl-chart__label tl-chart__label--other" x="258" y="130.6">Cohort B 68%</text>
+  <path class="tl-chart__line tl-chart__line--primary" pathLength="1" d="M40.0 14.0 L81.2 42.2 L122.4 66.8 L163.6 84.4 L204.8 98.5 L246.0 109.0"/>
+  <circle class="tl-chart__dot tl-chart__dot--primary" cx="246.0" cy="109.0" r="3.5"/>
+  <text class="tl-chart__label tl-chart__label--primary" x="258" y="113.0">All learners 73%</text>
+  <path class="tl-chart__line tl-chart__line--highlight" pathLength="1" d="M40.0 14.0 L81.2 31.6 L122.4 45.7 L163.6 52.7 L204.8 56.2 L246.0 59.8"/>
+  <circle class="tl-chart__marker" cx="246.0" cy="59.8" r="6"/>
+  <text class="tl-chart__label tl-chart__label--highlight" x="258" y="63.8">Cohort C 87%</text>
+</svg>
+  <p class="tl-chart__summary" id="chart-demo-summary">Cohort C kept the most learners, with 87% still active in module 6, against 73% for all learners.</p>
+  <table class="tl-chart__table" id="chart-demo-table" hidden>
+    <caption class="tl-visually-hidden">Share of learners still active in each module</caption>
+    <thead><tr><th scope="col">Group</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+    <tbody><tr><th scope="row">All learners</th><td>100%</td><td>92%</td><td>85%</td><td>80%</td><td>76%</td><td>73%</td></tr><tr><th scope="row">Cohort A</th><td>100%</td><td>88%</td><td>78%</td><td>70%</td><td>64%</td><td>60%</td></tr><tr><th scope="row">Cohort B</th><td>100%</td><td>90%</td><td>83%</td><td>77%</td><td>72%</td><td>68%</td></tr><tr><th scope="row">Cohort C</th><td>100%</td><td>95%</td><td>91%</td><td>89%</td><td>88%</td><td>87%</td></tr></tbody>
+  </table>
+</figure>
+        </div>
+      </div>
+
+      <h3 class="tl-h4 gx-sub">Scripts for charts</h3>
+      <p class="tl-body">The CSS above draws any <code>&lt;path pathLength="1"&gt;</code> with the class <code>tl-chart__line</code>. If a script draws the line instead, for example to stop part way at a story step, read the same token so reduced motion still works. The Show table button needs the few lines at the end.</p>
+      <div class="gx-example" data-source="#src-chart-js" data-open>
+        <div class="gx-example__bar"><span>Draw timing and the Show table button</span></div>
+      </div>
+      <script type="text/plain" id="src-chart-js">
+        const ms = parseFloat(getComputedStyle(document.documentElement)
+          .getPropertyValue('--duration-chart-draw')) || 0;
+        // ms is 0 when the reader prefers reduced motion: draw the finished line at once.
+        if (ms === 0) showFinishedLine();
+        else animateLine(ms);
+
+        // Show table: a button with data-chart-table and aria-controls set to the table's id.
+        document.querySelectorAll('[data-chart-table]').forEach((btn) => {
+          const table = document.getElementById(btn.getAttribute('aria-controls'));
+          btn.addEventListener('click', () => {
+            const show = table.hidden;
+            table.hidden = !show;
+            btn.setAttribute('aria-expanded', String(show));
+            btn.textContent = show ? 'Hide table' : 'Show table';
+          });
+        });
+      </script>
     </section>
 
     <!-- ================= VOICE ================= -->

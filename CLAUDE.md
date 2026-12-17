@@ -35,6 +35,12 @@ with `tokens.css` and `components.css`.
 - **Never:** purple or blue gradients (or gradients in general), emoji used
   as icons, glassmorphism, glows, neon, heavy rounded "app" corners. Icons are
   simple outline SVGs using `currentColor`.
+- **Charts:** use the `--color-chart-*` roles and the `.tl-chart` component
+  (`index.html#charts`). Teal for the main series, ink with an ink-outlined
+  gold marker for the one highlighted series, muted grey for the rest. Label
+  lines directly, no legend. Every chart state gets a one-sentence summary
+  and a Show table button. Lines draw over `--duration-chart-draw`, which is
+  0 under reduced motion; scripts must read it rather than hard-code a time.
 - Logos live in `assets/logo/`. Never recolor, stretch, retype or add effects.
   Use the reversed wordmark only on Ink.
 

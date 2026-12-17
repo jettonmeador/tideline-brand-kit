@@ -72,6 +72,9 @@
     ["--tl-error", "--tl-error-tint", "Warning callout title"],
     ["--tl-rule", "--tl-white", "Input, radio and checkbox borders (UI, 3:1)"],
     ["--tl-rule", "--tl-paper", "Control borders on page background (UI, 3:1)"],
+    ["--tl-stone", "--tl-paper", "Chart axis text and comparison labels"],
+    ["--tl-rule", "--tl-paper", "Chart comparison lines and dots (graphic, 3:1)"],
+    ["--tl-gold", "--tl-ink", "Chart marker against its ink outline (graphic, 3:1)"],
     ["--tl-gold", "--tl-paper", "Never: gold text on light backgrounds"],
     ["--tl-hairline", "--tl-paper", "Decorative dividers only"]
   ];
@@ -177,6 +180,17 @@
       });
     });
     bar.appendChild(btn);
+  });
+
+  /* ---------- Chart Show table buttons ---------- */
+  document.querySelectorAll("[data-chart-table]").forEach(function (btn) {
+    var table = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", function () {
+      var show = table.hidden;
+      table.hidden = !show;
+      btn.setAttribute("aria-expanded", String(show));
+      btn.textContent = show ? "Hide table" : "Show table";
+    });
   });
 
   /* ---------- Quiz demo ---------- */

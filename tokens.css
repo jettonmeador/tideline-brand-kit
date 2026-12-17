@@ -152,9 +152,27 @@
   --story-card-width: 30rem;         /* max width of a text card beside the scene */
   --story-scene-height-phone: 46svh; /* sticky scene height on phones, leaving room for cards below */
 
+  /* ---------- Charts -----------------------------------------------------
+     Roles for line charts and other data graphics. One main series in teal,
+     the one series the story is about in ink with a gold marker, every
+     other series in muted grey. Lines, dots and markers need 3:1 against
+     the background; text labels need 4.5:1. Label lines directly, no legend.
+     First used in "Two centuries of learning to read".                     */
+  --color-chart-primary: var(--tl-teal);        /* the main series, such as a world average */
+  --color-chart-highlight: var(--tl-ink);       /* the one highlighted series */
+  --color-chart-marker: var(--tl-gold);         /* marker on the highlighted series. Always give it an ink outline (gold alone is 1.6:1 on paper) */
+  --color-chart-other: var(--tl-rule);          /* comparison series lines and dots. Not for text */
+  --color-chart-label-other: var(--tl-stone);   /* text labels for comparison series */
+  --color-chart-grid: var(--tl-hairline);       /* gridlines and label leader lines (decorative) */
+  --color-chart-axis: var(--tl-stone);          /* axis text and the baseline */
+  --chart-stroke: 3px;                          /* main and highlighted lines */
+  --chart-stroke-other: 2px;                    /* comparison lines, marker outlines */
+  --chart-stroke-grid: 1px;                     /* gridlines and the baseline */
+
   /* ---------- Motion ----------------------------------------------------- */
   --duration-fast: 120ms;
   --duration-base: 200ms;
+  --duration-chart-draw: 1300ms; /* a chart line drawing itself, start to end. Drops to 0 under reduced motion, so the finished line shows at once */
   --duration-loop: 3s;         /* one cycle of a gentle looping illustration animation. Only run loops inside prefers-reduced-motion: no-preference */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -163,5 +181,6 @@
   :root {
     --duration-fast: 0ms;
     --duration-base: 0ms;
+    --duration-chart-draw: 0ms;
   }
 }

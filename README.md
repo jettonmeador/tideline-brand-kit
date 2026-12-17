@@ -8,7 +8,7 @@ Open `index.html` in a browser to see the style guide.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Living style guide: logo, colors with contrast ratings, type scale, spacing, buttons, cards, quiz choices, callouts, form fields, navigation bar, voice & tone, illustration style. Every example has a Copy code button. |
+| `index.html` | Living style guide: logo, colors with contrast ratings, type scale, spacing, buttons, cards, quiz choices, callouts, form fields, navigation bar, charts, voice & tone, illustration style. Every example has a Copy code button. |
 | `tokens.css` | Every color, type size, spacing step, radius and shadow as CSS variables. |
 | `components.css` | Reusable `.tl-` components built only from tokens. |
 | `assets/logo/` | Mark, wordmark, reversed wordmark and stacked lockup as SVG (text outlined). |

@@ -268,3 +268,38 @@
   }
   .tl-nav__links a { white-space: nowrap; }
 }
+
+/* ---------- Charts -------------------------------------------------------
+   A line chart drawn as inline SVG. Colors come from the --color-chart-*
+   roles. Give each <path> pathLength="1" and the line draws itself over
+   --duration-chart-draw (instant under reduced motion). Pair every chart
+   with a one-sentence summary and a Show table button.                    */
+.tl-chart { margin: 0; }
+.tl-chart__title { font-family: var(--font-heading); font-weight: var(--weight-medium); font-size: var(--text-lg); line-height: var(--leading-snug); margin: 0 0 var(--space-1); }
+.tl-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.tl-chart__svg { display: block; width: 100%; height: auto; max-width: 30rem; overflow: visible; }
+.tl-chart__svg text { font-family: var(--font-body); font-size: var(--text-sm); fill: var(--color-chart-axis); }
+.tl-chart__grid { stroke: var(--color-chart-grid); stroke-width: var(--chart-stroke-grid); }
+.tl-chart__baseline { stroke: var(--color-chart-axis); stroke-width: var(--chart-stroke-grid); }
+.tl-chart__line { fill: none; stroke-width: var(--chart-stroke); stroke-linejoin: round; stroke-linecap: round; }
+.tl-chart__line--primary { stroke: var(--color-chart-primary); }
+.tl-chart__line--highlight { stroke: var(--color-chart-highlight); }
+.tl-chart__line--other { stroke: var(--color-chart-other); stroke-width: var(--chart-stroke-other); }
+.tl-chart__dot--primary { fill: var(--color-chart-primary); }
+.tl-chart__dot--other { fill: var(--color-chart-other); }
+.tl-chart__marker { fill: var(--color-chart-marker); stroke: var(--color-chart-highlight); stroke-width: var(--chart-stroke-other); }
+.tl-chart__svg .tl-chart__label { font-weight: var(--weight-semibold); }
+.tl-chart__svg .tl-chart__label--primary { fill: var(--color-chart-primary); }
+.tl-chart__svg .tl-chart__label--highlight { fill: var(--color-chart-highlight); }
+.tl-chart__svg .tl-chart__label--other { fill: var(--color-chart-label-other); font-weight: var(--weight-medium); }
+.tl-chart__line[pathLength] {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: tl-chart-draw var(--duration-chart-draw) var(--ease-standard) forwards;
+}
+.tl-chart__dot, .tl-chart__marker, .tl-chart__label { animation: tl-chart-fade var(--duration-base) linear both; animation-delay: var(--duration-chart-draw); }
+@keyframes tl-chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes tl-chart-fade { from { opacity: 0; } to { opacity: 1; } }
+.tl-chart__summary { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-3) 0 0; max-width: var(--measure); }
+.tl-chart__table { margin-top: var(--space-3); border-collapse: collapse; font-size: var(--text-sm); }
+.tl-chart__table th, .tl-chart__table td { padding: var(--space-1) var(--space-3); border-bottom: var(--border-hairline); text-align: right; }
+.tl-chart__table th:first-child, .tl-chart__table td:first-child { text-align: left; }

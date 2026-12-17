@@ -48,6 +48,12 @@ const PAIRS = [
   ["--tl-error", "--tl-error-tint", 4.5, "warning callout"],
   ["--tl-rule", "--tl-white", 3, "control borders (UI)"],
   ["--tl-rule", "--tl-paper", 3, "control borders on page (UI)"],
+  ["--tl-teal", "--tl-paper", 3, "chart main line (graphic)"],
+  ["--tl-ink", "--tl-paper", 3, "chart highlighted line (graphic)"],
+  ["--tl-rule", "--tl-white", 3, "chart comparison lines on cards (graphic)"],
+  ["--tl-stone", "--tl-paper", 4.5, "chart axis text and comparison labels"],
+  ["--tl-stone", "--tl-white", 4.5, "chart labels on cards"],
+  ["--tl-gold", "--tl-ink", 3, "chart marker against its ink outline (graphic)"],
 ];
 
 function lum(hex) {
